@@ -201,6 +201,85 @@ describe('判据契约 · 2026-11-03 落地（Vulnhuntr / PentestGPT）', () => 
   })
 })
 
+describe('工具调用术语契约 · K 节（网安工具族）', () => {
+  // 锁住「调用层术语 + 判据」确实落在卡库的中英双层，而不是只写在术语总表里。
+  // 与上面的判据契约同一边界：只证明判据文字还在，不证明实际使用效果。
+  const landed: Array<{
+    id: string
+    zhTerm: string
+    enTerm: string
+    zhVerdict: string
+    enVerdict: string
+    tag: string
+    enTag?: string
+  }> = [
+    { id: 'pentest-01', zhTerm: 'DrsGetNCChanges', enTerm: 'DrsGetNCChanges', zhVerdict: '须单列授权', enVerdict: 'need explicit authorization', tag: 'DCSync' },
+    { id: 'pentest-05', zhTerm: 'NSE VULN', enTerm: 'vulns.STATE.VULN', zhVerdict: '只是脚本判定', enVerdict: 'script verdict', tag: 'NSE' },
+    { id: 'pentest-10', zhTerm: '--risk 3', enTerm: '--risk 3', zhVerdict: '默认禁用', enVerdict: 'off by default', tag: 'nuclei' },
+    { id: 'pentest-19', zhTerm: 'can-i --list', enTerm: 'SelfSubjectAccessReview', zhVerdict: '只列自身权限', enVerdict: 'only your own rights', tag: 'SelfSubjectAccessReview' },
+    { id: 'pentest-20', zhTerm: 'dig AXFR', enTerm: 'dig AXFR', zhVerdict: '校验解析', enVerdict: 'a CNAME alone is not proof', tag: 'AXFR' },
+    { id: 'pentest-24', zhTerm: '--tamper', enTerm: '--tamper', zhVerdict: '非绕过', enVerdict: 'not a bypass', tag: '--tamper' },
+    { id: 'pentest-27', zhTerm: 'engine.queue/openGate', enTerm: 'engine.queue/openGate', zhVerdict: '无 gate 不算并发', enVerdict: 'without a gate it is not concurrent', tag: 'gate' },
+    { id: 'pentest-34', zhTerm: 'IMDSv2', enTerm: 'X-aws-ec2-metadata-token', zhVerdict: '再判', enVerdict: 'not unreachable', tag: 'IMDSv2' },
+    { id: 'pentest-37', zhTerm: 'AuditIssueConfidence', enTerm: 'AuditIssueConfidence', zhVerdict: '只是工具标注', enVerdict: 'tool annotations', tag: 'Comparer' },
+    { id: 'pentest-38', zhTerm: '--time-sec', enTerm: '--time-sec', zhVerdict: '默认阈值不算信号', enVerdict: 'not a signal', tag: '--time-sec' },
+    { id: 'sec-audit-37', zhTerm: 'Zeek conn_state', enTerm: 'Zeek conn_state', zhVerdict: 'EVTX 4625/4688', enVerdict: 'missing logs prove nothing', tag: 'EVTX' },
+    { id: 'output-24', zhTerm: 'missed_bytes', enTerm: 'missed_bytes', zhVerdict: '先证采集完整', enVerdict: 'prove the collection chain', tag: 'anomaly' },
+    { id: 'general-16', zhTerm: 'matchers-condition', enTerm: 'matchers-condition', zhVerdict: '不翻译不合并层级', enVerdict: 'do not translate or collapse levels', tag: '调用层', enTag: 'tool-call layer' },
+  ]
+
+  for (const r of landed) {
+    it(`${r.id} 调用层术语与判据中英同步`, () => {
+      const z = zh(`builtin:${r.id}`)
+      const e = en(`builtin:${r.id}`)
+      expect(z.text).toContain(r.zhTerm)
+      expect(e.text).toContain(r.enTerm)
+      expect(z.text).toContain(r.zhVerdict)
+      expect(e.text).toContain(r.enVerdict)
+      expect(z.tags).toContain(r.tag)
+      expect(e.tags).toContain(r.enTag ?? r.tag)
+    })
+  }
+})
+
+describe('工具调用术语契约 · L 节（补遗工具族）', () => {
+  // 与 K 节同一边界：只证明「调用层术语 + 判据」落在中英双层，不证明实际使用效果。
+  const landed: Array<{
+    id: string
+    zhTerm: string
+    enTerm: string
+    zhVerdict: string
+    enVerdict: string
+    tag: string
+    enTag?: string
+  }> = [
+    { id: 'pentest-04', zhTerm: 'staged payload', enTerm: 'staged payload', zhVerdict: '别把静默当没打中', enVerdict: 'silence is not a miss', tag: 'Rank' },
+    { id: 'pentest-06', zhTerm: 'Kerbrute --safe', enTerm: 'Kerbrute --safe', zhVerdict: '不算密码错', enVerdict: 'not a wrong password', tag: 'lockout' },
+    { id: 'pentest-23', zhTerm: 'baselineState=unchanged', enTerm: 'baselineState=unchanged', zhVerdict: '不等于已修复', enVerdict: 'does not mean fixed', tag: 'SARIF' },
+    { id: 'pentest-25', zhTerm: '原始 socket 字节', enTerm: 'raw socket bytes', zhVerdict: '代理里的成功不算数', enVerdict: 'a hit inside the proxy does not count', tag: 'raw socket' },
+    { id: 'pentest-26', zhTerm: 'FixedVersion', enTerm: 'FixedVersion', zhVerdict: '别照抄扫描器的 remediation 模板', enVerdict: 'do not paste the scanner remediation template', tag: 'FixedVersion' },
+    { id: 'sec-audit-20', zhTerm: 'partialFingerprints', enTerm: 'results[].baselineState', zhVerdict: '别只看退出码', enVerdict: 'not just the scanner exit code', tag: 'baselineState' },
+    { id: 'sec-audit-26', zhTerm: 'generations', enTerm: 'generations count', zhVerdict: '否则不可比', enVerdict: 'cannot be compared', tag: 'generations' },
+    { id: 'output-07', zhTerm: 'EPSS/KEV', enTerm: 'EPSS/KEV', zhVerdict: '不换算成分值', enVerdict: 'never convert them into a score', tag: 'EPSS' },
+    { id: 'output-10', zhTerm: 'crt.sh name_value', enTerm: 'crt.sh name_value', zhVerdict: '是快照不是实时状态', enVerdict: 'is a snapshot, not live state', tag: 'name_value' },
+    { id: 'output-15', zhTerm: '工具判定', enTerm: 'tool verdict', zhVerdict: '工具判定不得写成事实', enVerdict: 'a tool verdict is never a fact', tag: '证据层级', enTag: 'evidence tier' },
+    { id: 'general-06', zhTerm: 'CPE fuzzy match', enTerm: 'CPE fuzzy matches', zhVerdict: '这些命中都不能当事实', enVerdict: 'none of these hits is a fact', tag: '误报模式', enTag: 'false positive' },
+  ]
+
+  for (const r of landed) {
+    it(`${r.id} 补遗工具族术语与判据中英同步`, () => {
+      const z = zh(`builtin:${r.id}`)
+      const e = en(`builtin:${r.id}`)
+      expect(z.text).toContain(r.zhTerm)
+      expect(e.text).toContain(r.enTerm)
+      expect(z.text).toContain(r.zhVerdict)
+      expect(e.text).toContain(r.enVerdict)
+      expect(z.tags).toContain(r.tag)
+      expect(e.tags).toContain(r.enTag ?? r.tag)
+    })
+  }
+})
+
 describe('卡库卫生', () => {
   // 不查 TODO/待补 一类词——卡正文里有正当用法（如要求输出标注未完成项与后续 TODO）。
   // 只查真正会破坏功能的：正文被删空或截断。

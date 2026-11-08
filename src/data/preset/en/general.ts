@@ -33,8 +33,8 @@ export const GENERAL_EN: Record<string, CardI18n> = {
   },
   'builtin:general-06': {
     title: 'List counterexamples',
-    text: 'and list counterexamples and edge cases: what would overturn the current conclusion, which inputs fail most easily',
-    tags: ['counterexamples', 'boundaries'],
+    text: 'and list counterexamples and edge cases: what would overturn the current conclusion, which inputs fail most easily; counterexamples must cover tool false-positive modes: soft 404s, forged banners, CPE fuzzy matches, TENTATIVE confidence, and a VEX not_affected vendor claim — none of these hits is a fact',
+    tags: ['counterexamples', 'boundaries', 'false positive'],
   },
   'builtin:general-07': {
     title: 'Decompose the problem',
@@ -84,8 +84,8 @@ export const GENERAL_EN: Record<string, CardI18n> = {
   },
   'builtin:general-16': {
     title: 'Unify terminology first',
-    text: 'Unify terminology first: define the key concepts for this discussion and reuse them throughout, avoiding synonymous mixing',
-    tags: ['terminology', 'definitions'],
+    text: 'Unify terminology first: define the key concepts for this discussion and reuse them throughout, avoiding synonymous mixing; at the tool-call layer keep API names, flags and enum values verbatim (--technique, matchers-condition, event_type, conn_state, AuditIssueConfidence) — do not translate or collapse levels',
+    tags: ['terminology', 'definitions', 'tool-call layer'],
   },
   'builtin:general-17': {
     title: 'Reopening adjudicated items',

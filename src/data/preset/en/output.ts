@@ -40,8 +40,8 @@ export const OUTPUT_EN: Record<string, CardI18n> = {
   },
   'builtin:output-07': {
     title: 'CVSS output',
-    text: 'CVSS 3.1 output: the vector string (e.g. AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H) and score, justifying each metric; add CVSS 4.0 or EPSS references where useful',
-    tags: ['CVSS', 'scoring'],
+    text: 'CVSS 3.1 output: the vector string (e.g. AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H) and score, justifying each metric; add CVSS 4.0 or EPSS references where useful; EPSS/KEV are external measures and a scanner severity is a label — neither belongs in a CVSS vector; list them separately and never convert them into a score',
+    tags: ['CVSS', 'scoring', 'EPSS'],
   },
   'builtin:output-08': {
     title: 'Reproduction format',
@@ -55,8 +55,8 @@ export const OUTPUT_EN: Record<string, CardI18n> = {
   },
   'builtin:output-10': {
     title: 'Cite sources',
-    text: 'and cite sources for key claims (doc links, standard clauses, source locations); mark claims without a source as experience-based judgment',
-    tags: ['sources', 'marking'],
+    text: 'and cite sources for key claims (doc links, standard clauses, source locations); mark claims without a source as experience-based judgment; cite mapping and fingerprint results with the query fields and a timestamp: a crt.sh name_value only means the name appeared in a certificate, and a Shodan product/version is a snapshot, not live state',
+    tags: ['sources', 'marking', 'name_value'],
   },
   'builtin:output-11': {
     title: 'Decision log',
@@ -80,8 +80,8 @@ export const OUTPUT_EN: Record<string, CardI18n> = {
   },
   'builtin:output-15': {
     title: 'Self-check before output',
-    text: 'Pre-output self-check: does every conclusion have evidence, are numbers verified, is formatting consistent, is the original question answered? Fix first, then output; at the end list each of my constraints one by one and explain any unmet one',
-    tags: ['self-check', 'quality'],
+    text: 'Pre-output self-check: does every conclusion have evidence, are numbers verified, is formatting consistent, is the original question answered? Fix first, then output; at the end list each of my constraints one by one and explain any unmet one; also check the evidence tier of each conclusion: raw bytes, runtime observation, tool verdict and inference must be written separately — a tool verdict is never a fact — and confirm the collection chain is alive',
+    tags: ['self-check', 'quality', 'evidence tier'],
   },
   'builtin:output-16': {
     title: 'State assumptions',
@@ -126,8 +126,8 @@ export const OUTPUT_EN: Record<string, CardI18n> = {
   },
   'builtin:output-24': {
     title: 'Report negative results',
-    text: 'Negative results belong in the report: list what was tested without findings (with methods) as coverage proof, and note what remains uncovered; in the first pass record candidates generously (list anything remotely possible) and defer the verdict to the verification stage — never drop a lead early',
-    tags: ['coverage', 'negative results'],
+    text: 'Negative results belong in the report: list what was tested without findings (with methods) as coverage proof, and note what remains uncovered; in the first pass record candidates generously (list anything remotely possible) and defer the verdict to the verification stage — never drop a lead early; before writing "not observed", prove the collection chain: Zeek missed_bytes=0, no Suricata anomaly events, contiguous EVTX EventRecordID',
+    tags: ['coverage', 'negative results', 'anomaly'],
   },
   'builtin:output-25': {
     title: 'Executive summary format',

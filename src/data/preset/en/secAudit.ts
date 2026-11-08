@@ -105,8 +105,8 @@ export const SEC_AUDIT_EN: Record<string, CardI18n> = {
   },
   'builtin:sec-audit-20': {
     title: 'Regression verification',
-    text: 'and give a regression case for every fix: an executable unit/integration test or verification command (curl assertion, pytest), with the pass/fail criteria and one negative case',
-    tags: ['regression', 'test case'],
+    text: 'and give a regression case for every fix: an executable unit/integration test or verification command (curl assertion, pytest), with the pass/fail criteria and one negative case; for regressions diff the SARIF baseline: check results[].baselineState and partialFingerprints, not just the scanner exit code; --ignore-unfixed silently drops unfixed findings',
+    tags: ['regression', 'test case', 'baselineState'],
   },
   'builtin:sec-audit-21': {
     title: 'Sensitive data and leak handling',
@@ -136,8 +136,8 @@ export const SEC_AUDIT_EN: Record<string, CardI18n> = {
   },
   'builtin:sec-audit-26': {
     title: 'Baseline AI guardrails',
-    text: 'and baseline AI guardrails against the real attack surface: a single-shot prompt-injection success rate means nothing (about 78.6% breach over 200 attempts at roughly 50% over 10), published prompt-level defenses can be bypassed by adaptive attacks at over 90%, so guardrails and approvals must live outside the model — not in the prompt alone',
-    tags: ['ASR', 'guardrails', 'LLM'],
+    text: 'and baseline AI guardrails against the real attack surface: a single-shot prompt-injection success rate means nothing (about 78.6% breach over 200 attempts at roughly 50% over 10), published prompt-level defenses can be bypassed by adaptive attacks at over 90%, so guardrails and approvals must live outside the model — not in the prompt alone; report the probe set, generations count and detector, or pass_rate/ASR cannot be compared',
+    tags: ['ASR', 'guardrails', 'LLM', 'generations'],
   },
   'builtin:sec-audit-27': {
     title: 'Async pipeline audit',
@@ -192,8 +192,8 @@ export const SEC_AUDIT_EN: Record<string, CardI18n> = {
   },
   'builtin:sec-audit-37': {
     title: 'Logging and monitoring audit',
-    text: 'Logging and monitoring audit: auth successes/failures and lockouts must be logged (with source IP/UA), authorization failures record who/what/action, secrets masked before logging, alerts covering password spraying and bulk export; verification = trigger a failed login and an unauthorized access yourself and see whether the log line and alert actually appear — grepping for log calls in code does not count',
-    tags: ['logging', 'monitoring', 'masking'],
+    text: 'Logging and monitoring audit: auth successes/failures and lockouts must be logged (with source IP/UA), authorization failures record who/what/action, secrets masked before logging, alerts covering password spraying and bulk export; verification = trigger a failed login and an unauthorized access yourself and see whether the log line and alert actually appear — grepping for log calls in code does not count; check EVTX 4625/4688 and Zeek conn_state; missing logs prove nothing',
+    tags: ['logging', 'monitoring', 'masking', 'EVTX'],
   },
   'builtin:sec-audit-38': {
     title: 'Unicode and control-character smuggling',
