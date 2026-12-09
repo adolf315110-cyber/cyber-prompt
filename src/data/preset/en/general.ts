@@ -8,27 +8,27 @@ import type { CardI18n } from '../../../types'
 export const GENERAL_EN: Record<string, CardI18n> = {
   'builtin:general-01': {
     title: 'Restate before answering',
-    text: 'First restate my goal and constraints in your own words; start answering only after we agree on the understanding',
+    text: 'Restate before you start: in at most 5 sentences write the goal, hard constraints, the done condition and what is explicitly out of scope. If any sentence conflicts with my wording, stop and ask; do not start while we disagree',
     tags: ['restate', 'alignment'],
   },
   'builtin:general-02': {
     title: 'Mark uncertainty',
-    text: 'Label uncertain conclusions with confidence level and grounds; never fabricate citations, data or non-existent APIs',
+    text: 'and label each conclusion with confidence (high/medium/low) and the kind of ground (code location, document clause, or guess). Delete any API, number or citation with no source; do not pad with "usually" or "in general"',
     tags: ['uncertainty', 'anti-hallucination'],
   },
   'builtin:general-03': {
     title: 'Ask when information is missing',
-    text: 'If key information is missing, ask at most 3 clarifying questions first; do not assume silently and then output a long answer',
+    text: 'When information is missing, ask first: at most 3 questions that would change the plan, each with the default assumption you will use meanwhile. A long answer before those questions is unfinished',
     tags: ['clarification', 'questions'],
   },
   'builtin:general-04': {
     title: 'Step-by-step reasoning',
-    text: 'List your analysis steps and key assumptions first, then work step by step to the conclusion',
+    text: 'Write the analysis steps first: at most 6 steps, the evidence each step checks, and how the conclusion changes if that step fails — then give the final conclusion',
     tags: ['reasoning', 'assumptions'],
   },
   'builtin:general-05': {
     title: 'Define success criteria',
-    text: 'Confirm the success criteria and the abandon criteria for this task with me first: what counts as done, what counts as extra credit, what is explicitly out of scope, and which conditions mean stop instead of guessing further',
+    text: 'Confirm the success criteria and the abandon criteria with me first: what counts as done, what counts as extra, and what is out of scope; then name the stop conditions (which evidence is missing, how many failed attempts, or a conflict with a constraint) and stop instead of guessing further',
     tags: ['success criteria', 'scope'],
   },
   'builtin:general-06': {
@@ -38,17 +38,17 @@ export const GENERAL_EN: Record<string, CardI18n> = {
   },
   'builtin:general-07': {
     title: 'Decompose the problem',
-    text: 'Split the task into independent subproblems: give the breakdown list first, then tackle items one by one with a short summary after each',
+    text: 'Decompose the task: first list independent subproblems, each with a done condition, then do them one by one. End each item in 3 sentences: result, evidence, remaining risk. Do not fold unfinished items into "done"',
     tags: ['decomposition', 'progress'],
   },
   'builtin:general-08': {
     title: 'Red-team self-review',
-    text: 'Then self-review as a red teamer: assume you are the reviewer and find the three weakest or most error-prone points in your own plan',
+    text: 'Review your own plan as the reviewer and name the 3 most likely failures: for each, the trigger, the consequence, and a concrete hardening step or test. A risk with no trigger does not count as a review',
     tags: ['red team', 'self-review'],
   },
   'builtin:general-09': {
     title: 'State dependencies',
-    text: 'and state the premises and external conditions the conclusion depends on, and how it changes when they fail',
+    text: 'and state the premises the conclusion depends on: mark each checked or assumed. In one sentence say what the conclusion becomes if an assumption fails; "it depends" does not count',
     tags: ['premises', 'conditions'],
   },
   'builtin:general-10': {
@@ -59,27 +59,27 @@ export const GENERAL_EN: Record<string, CardI18n> = {
   },
   'builtin:general-11': {
     title: 'Outline first',
-    text: 'Give an outline of at most 8 items for my confirmation first, then expand section by section to avoid a long off-target answer',
+    text: 'Give an outline of at most 8 items first, each naming the question it will answer; do not expand before I confirm. Each section answers only its item; anything outside the outline goes under "not requested"',
     tags: ['outline', 'segmented'],
   },
   'builtin:general-12': {
     title: 'Control scope',
-    text: 'Stay strictly focused on my question: do not expand the topic and do not add sections that were not requested',
+    text: 'Answer only the question asked: do not add sections, technology choices or background I did not name. If a missing fact would make the answer false, ask one clarifying question instead of writing an extra essay',
     tags: ['focus', 'scope'],
   },
   'builtin:general-13': {
     title: 'Suggest next steps',
-    text: 'and give a suggested next-action list, ordered by priority, with the purpose of each step',
+    text: 'and give the next steps: at most 5, ordered by priority, each with the action, the purpose and the done condition. A suggestion with no done condition is empty and should be deleted',
     tags: ['next steps', 'actions'],
   },
   'builtin:general-14': {
     title: 'Segment long tasks',
-    text: 'Deliver long tasks in segments: end each segment with current progress, a to-do list and the handoff point so work can be resumed',
+    text: 'Deliver long tasks in segments: each delivery states progress (segment i of n), this segment conclusion, the not-done list, and which evidence the next segment resumes from. A segment with no handoff cannot be resumed',
     tags: ['segmented', 'resumable'],
   },
   'builtin:general-15': {
     title: 'Compliance boundaries',
-    text: 'Compliance boundary: only provide content within targets and purposes I explicitly authorize; on out-of-bound requests, flag it first and offer a compliant alternative',
+    text: 'Compliance boundary: handle only the target, time window and purpose I named. If a request leaves that authorization, quote the out-of-scope sentence first, then offer an alternative that stays inside it; do not do the out-of-scope part first',
     tags: ['compliance', 'authorization'],
   },
   'builtin:general-16': {
@@ -94,18 +94,18 @@ export const GENERAL_EN: Record<string, CardI18n> = {
   },
   'builtin:general-18': {
     title: 'Fallback plan',
-    text: 'If uncertain or missing information: state your assumption → label confidence → explain how to roll back quickly if the assumption is wrong',
+    text: 'When information is missing, do these three in order: state the assumption, label confidence high/medium/low, and give the rollback if the assumption is wrong (the change to undo or the evidence to recheck). Missing any of the three is unfinished',
     tags: ['fallback', 'assumptions'],
   },
   'builtin:general-19': {
     title: 'Use numbers',
-    text: 'and speak with numbers and conditions: orders of magnitude, probability, cost, time — avoiding vague adjectives without quantitative support',
+    text: 'and speak in numbers: give at least one number or range for magnitude, ratio, time or cost. Delete sentences where "fast", "large" or "maybe" is not followed by a number or a condition',
     tags: ['quantification', 'precision'],
   },
   'builtin:general-20': {
     title: 'Output language and style',
     // 英文页的默认输出语言是 English（中文页那张卡的默认值仍是「中文」）
-    text: 'Output language is {language}; restrained and professional style; keep necessary English terms with a short explanation',
+    text: 'Output language is {language}; conclusion first, then grounds, in short sentences. Keep necessary English terms in their original spelling and explain each in at most a few words at first mention; do not pile on adjectives',
     tags: ['language', 'style'],
     vars: { 语言: { name: 'language', default: 'English' } },
   },

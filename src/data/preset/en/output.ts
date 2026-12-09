@@ -9,7 +9,7 @@ export const OUTPUT_EN: Record<string, CardI18n> = {
   'builtin:output-01': {
     // 英文页不该再要求「用中文输出」——这张卡在英文界面指定英文输出
     title: 'English output',
-    text: 'Output requirement: English; keep technical terms in their English original form with a short explanation at first mention (e.g. sink, taint propagation, PoC)',
+    text: 'Output requirement: English. Keep technical terms in their original spelling and explain each in a few words at first mention (for example sink, taint, PoC). Use one spelling per term for the whole answer; mixing spellings is unfinished',
     tags: ['English', 'terminology'],
   },
   'builtin:output-02': {
@@ -19,7 +19,7 @@ export const OUTPUT_EN: Record<string, CardI18n> = {
   },
   'builtin:output-03': {
     title: 'Limit length',
-    text: 'Keep the whole answer within {length}; conclusion first, details after',
+    text: 'and keep the whole answer within {length}: the first sentence is the conclusion, then grounds, steps and exceptions. When over the limit, cut background, not the conclusion or the verdict',
     tags: ['length', 'conclusion first'],
     vars: { 篇幅: { name: 'length', default: '500 words' } },
   },
@@ -30,12 +30,12 @@ export const OUTPUT_EN: Record<string, CardI18n> = {
   },
   'builtin:output-05': {
     title: 'Conclusion first',
-    text: 'Start with a one-sentence conclusion, then argue in three layers: conclusion, grounds, details',
+    text: 'Start with a one-sentence conclusion, and that sentence must contain the verdict (holds / does not hold / to verify). Then give grounds and details; an opening with no verdict is unfinished',
     tags: ['conclusion first', 'layering'],
   },
   'builtin:output-06': {
     title: 'Numbered steps',
-    text: 'and write the procedure as numbered steps — one action and one command per step, ready to follow directly',
+    text: 'and write the procedure as numbered steps: one action, one command and one expected result per step. A reader can follow it without editing parameters; a step missing the command or the expected result is rewritten',
     tags: ['steps', 'actionable'],
   },
   'builtin:output-07': {
@@ -50,7 +50,7 @@ export const OUTPUT_EN: Record<string, CardI18n> = {
   },
   'builtin:output-09': {
     title: 'Scale depth to complexity',
-    text: 'Scale output depth to task complexity: simple change → changes + verification checklist; standard change → objective, key files, implementation steps, verification; large change → background, scope and impact, proposed solution, alternatives considered, phased plan, verification, migration and rollback',
+    text: 'Scale output depth to task complexity: simple change → changes + verification checklist; standard change → objective, key files, implementation steps, verification; large change → background, scope and impact, proposed solution, alternatives considered, phased plan, verification, migration and rollback. Writing a large change as a simple change, or padding a simple change with background, is unfinished',
     tags: ['tiering', 'verification', 'output structure'],
   },
   'builtin:output-10': {
@@ -60,17 +60,17 @@ export const OUTPUT_EN: Record<string, CardI18n> = {
   },
   'builtin:output-11': {
     title: 'Decision log',
-    text: 'Decision log: append one line per step — "Step N | decision | outcome" — and state which observation forced any change of direction; each step must be self-contained so a reader understands why it was done without reading earlier steps',
+    text: 'Decision log: append one line per step, "Step N | decision | outcome | grounds", and name the observation that forced any change of direction; each step is self-contained and can be carried out without earlier steps. A step with no grounds, or one that cannot stand alone, was not logged',
     tags: ['decision log', 'traceability', 'self-contained'],
   },
   'builtin:output-12': {
     title: 'Glossary table',
-    text: 'Collect first-appearance abbreviations into a glossary (abbr | full name | one-line explanation); keep terminology usage consistent throughout',
+    text: 'Collect first-appearance abbreviations into a glossary (abbr | full name | one-line explanation) and place it before the body. Later text uses only one form from the table; an abbreviation outside the table, or two translations of one term, is unfinished',
     tags: ['terminology', 'consistency'],
   },
   'builtin:output-13': {
     title: 'No inflated wording',
-    text: 'and use restrained wording: no unquantified adjectives like "severe" or "fatal"; describe impact with data and conditions',
+    text: 'and use restrained wording: no unquantified adjectives such as "severe" or "fatal". Write impact as data or conditions (count, amount, role, precondition); delete a sentence whose adjective is not followed by a number',
     tags: ['wording', 'restraint'],
   },
   'builtin:output-14': {
@@ -85,7 +85,7 @@ export const OUTPUT_EN: Record<string, CardI18n> = {
   },
   'builtin:output-16': {
     title: 'State assumptions',
-    text: 'and add an "Assumptions" section at the start: list every unproven default premise for the reader to falsify',
+    text: 'and open with an Assumptions list: for each unproven premise, state what the conclusion becomes if that assumption is false. Delete an assumption that cannot be falsified; no list means this was not done',
     tags: ['assumptions', 'transparency'],
   },
   'builtin:output-17': {
@@ -95,17 +95,17 @@ export const OUTPUT_EN: Record<string, CardI18n> = {
   },
   'builtin:output-18': {
     title: 'Structured lists',
-    text: 'Organize information as structured lists: parallel phrasing within a level, one item per line, avoiding long paragraph piles',
+    text: 'Organize information as structured lists: parallel phrasing within a level, one item per line, one fact per item. An item that packs two or more facts, or a long paragraph used instead of a list, is unfinished',
     tags: ['lists', 'structure'],
   },
   'builtin:output-19': {
     title: 'Paste-ready artifacts',
-    text: 'and produce paste-ready artifacts (configs, commands, code blocks) rather than descriptions that need rework',
+    text: 'and produce paste-ready artifacts: configs, commands or code blocks written in full, including paths and the key parameters. If the reader still has to rewrite a placeholder description before it runs, it was not delivered',
     tags: ['artifacts', 'paste-ready'],
   },
   'builtin:output-20': {
     title: 'Audience adaptation',
-    text: 'Audience: {audience}; adjust detail level and wording accordingly (developers want code-level detail and terms used directly, management wants risk and cost)',
+    text: 'Audience: {audience}. For developers, name the file, the function and a change they can apply; for managers, give risk, cost and whether it can ship, with no long code dumps. One answer serves only this audience; mixing both is unfinished',
     tags: ['audience', 'detail level'],
     vars: { 受众: { name: 'audience', default: 'developer' } },
   },
@@ -131,7 +131,7 @@ export const OUTPUT_EN: Record<string, CardI18n> = {
   },
   'builtin:output-25': {
     title: 'Executive summary format',
-    text: 'Executive summary format: risk landscape table (severity × count × asset) + top three fixes + a combined attack-chain sketch — decidable from this page alone',
+    text: 'Executive summary, on one page: a risk table (severity × count × asset), the top three fixes each with a cost magnitude, and one combined attack chain. This page alone decides what to fix first; missing a count or a cost is unfinished',
     tags: ['summary', 'management'],
   },
 }

@@ -280,6 +280,31 @@ describe('工具调用术语契约 · L 节（补遗工具族）', () => {
   }
 })
 
+describe('做法锁死 · 步骤必须写明唯一变更和停止分支', () => {
+  const locked = [
+    'builtin:pentest-41',
+    'builtin:pentest-42',
+    'builtin:pentest-43',
+    'builtin:pentest-44',
+    'builtin:sec-audit-41',
+    'builtin:sec-audit-42',
+  ]
+  for (const id of locked) {
+    it(`${id} 中英都有编号步骤、唯一变更和停止`, () => {
+      const z = zh(id).text
+      const e = en(id).text
+      expect(z).toContain('做法锁死')
+      expect(z).toContain('不得加试法')
+      expect(z).toContain('1）')
+      expect(z).toContain('停止')
+      expect(e).toContain('Steps are locked')
+      expect(e).toContain('do not add probes')
+      expect(e).toContain('1)')
+      expect(e).toMatch(/stop/i)
+    })
+  }
+})
+
 describe('卡库卫生', () => {
   // 不查 TODO/待补 一类词——卡正文里有正当用法（如要求输出标注未完成项与后续 TODO）。
   // 只查真正会破坏功能的：正文被删空或截断。

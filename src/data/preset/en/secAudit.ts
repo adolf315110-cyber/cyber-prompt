@@ -1,7 +1,7 @@
 import type { CardI18n } from '../../../types'
 
 /**
- * 安全审计 · 英文英译层（40 张）
+ * 安全审计 · 英文英译层（42 张）
  * - 键 = 原卡片 id；vars 的键 = 原(中)文变量名，值为英文变量名与默认值
  * - 约束（由 src/data/preset/presetCardsEn.test.ts 校验）：title ≤ 64 字符、text ≤ 480 字符、tags 2-4、标题与文本唯一
  */
@@ -209,5 +209,15 @@ export const SEC_AUDIT_EN: Record<string, CardI18n> = {
     title: 'Token and session lifecycle',
     text: 'Token and session lifecycle: rotate the refresh token on every use and bind it to device and audience — presenting an already-rotated token is a compromise signal, revoke the whole family (CWE-613); sensitive actions need fresh verification, not "MFA was used at login" (CWE-308); support impersonation must keep actor distinct from effective_user and be audited (CWE-778)',
     tags: ['token', 'refresh token', 'CWE-613'],
+  },
+  'builtin:sec-audit-41': {
+    title: 'NoSQL operator injection',
+    text: 'NoSQL operator injection. Steps are locked; do not add probes. 1) Find one login or search field copied into the query object. Record file, function, field. None: [to verify] and stop. 2) String-narrowed or key allow-list: pass and stop. 3) One compare: wrong password as a string must fail; as a query operator, changed auth or row count is confirmed, then stop. Same result or only MongoError/CastError: [to verify] and stop. Do not list users or guess characters',
+    tags: ['NoSQL', 'authentication', 'query object'],
+  },
+  'builtin:sec-audit-42': {
+    title: 'XML parse on JSON APIs',
+    text: 'XML on a JSON API. Steps are locked; do not add probes. 1) One documented JSON-only endpoint. Send valid JSON; record status and business fields. 2) Change only Content-Type to application/xml; same fields as XML; no document-type declaration; replay once. Parser starts: XXE candidate and stop. Rejected as JSON: pass and stop. 3) Confirm only via the file-parsing card: entity content or out-of-band callback. Neither: [to verify] and stop. No SOAP, office files, or encodings',
+    tags: ['XXE', 'Content-Type', 'XML'],
   },
 }

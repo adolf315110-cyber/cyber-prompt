@@ -4,8 +4,8 @@ import { extractVarNames } from '../../lib/cardUtils'
 import { CATEGORIES, type Category } from '../../types'
 
 const EXPECTED_COUNTS: Record<Category, number> = {
-  'sec-audit': 40,
-  pentest: 40,
+  'sec-audit': 42,
+  pentest: 44,
   coding: 25,
   output: 25,
   general: 20,
@@ -20,8 +20,8 @@ describe('预置卡库', () => {
     })
   }
 
-  it('总数 150 张', () => {
-    expect(PRESET_CARDS.length).toBe(150)
+  it('总数 156 张', () => {
+    expect(PRESET_CARDS.length).toBe(156)
   })
 
   it('id 唯一且格式规范', () => {
@@ -40,12 +40,12 @@ describe('预置卡库', () => {
     expect(new Set(texts).size).toBe(texts.length)
   })
 
-  it('字段完整：标题 ≤24 字、文本 ≤160 字、tags 2-4 个、mode 合法、builtin 为 true', () => {
+  it('字段完整：标题 ≤24 字、文本 ≤480 字、tags 2-4 个、mode 合法、builtin 为 true', () => {
     for (const c of PRESET_CARDS) {
       expect(c.title.trim().length).toBeGreaterThan(0)
       expect(c.title.length).toBeLessThanOrEqual(24)
       expect(c.text.trim().length).toBeGreaterThan(0)
-      expect(c.text.length).toBeLessThanOrEqual(160)
+      expect(c.text.length).toBeLessThanOrEqual(480)
       expect(c.tags.length).toBeGreaterThanOrEqual(2)
       expect(c.tags.length).toBeLessThanOrEqual(4)
       expect(['prefix', 'suffix', 'block']).toContain(c.mode)

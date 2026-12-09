@@ -1,14 +1,15 @@
 import type { Card } from '../../types'
 
 /**
- * 安全审计 · 40 张（唯一性由 src/data/preset/presetCards.test.ts 校验）
+ * 安全审计 · 42 张（唯一性由 src/data/preset/presetCards.test.ts 校验）
  *
  * 新增卡片规范（v2 · 手法卡标准，2026-10-19 研究落地）：
  * - 一卡一手法：动作 + 对象 + 判定标准，缺一不可；禁止只有方向没有动作的卡
  * - 真实载荷/端点/字段/工具名优先；能量化就量化（次数、阈值、比例、层数）
  * - 标准术语保留英文原名（AuthN/AuthZ、BOLA、TOCTOU、gadget chain 等）
  * - id：builtin:sec-audit-NN（两位序号，连续递增）
- * - title ≤ 24 字、不带句号；text ≤ 160 字、单行（多要点用「；」分隔）
+ * - title ≤ 24 字、不带句号；text ≤ 480 字、单行（多要点用「；」分隔）
+ * - 手法卡要写死做法：编号步骤，每步只改一处；写明和基线比哪些字段；成立、通过、待验证各在哪一支停止。不写卡外试法
  * - tags 2-4 个中文或标准英文标签（可含 CWE/CVSS 等缩写）
  * - 正文中的 {变量} 必须登记进 vars（可给 default；变量名以中文/字母开头，载荷里的 {{7*7}} 不会被误判）
  * - 前缀卡：以「先…／用…／从…」等修饰从句写法，结尾不带标点
@@ -416,6 +417,26 @@ export const SEC_AUDIT_CARDS: Card[] = [
     mode: 'block',
     vars: [],
     tags: ['令牌', 'refresh token', 'CWE-613'],
+    builtin: true,
+  },
+  {
+    id: 'builtin:sec-audit-41',
+    category: 'sec-audit',
+    title: 'NoSQL 操作符注入',
+    text: 'NoSQL 操作符注入。做法锁死，不得加试法。1）只在登录和查询代码里找把请求体字段放进查询对象的位置，记下文件名、函数名、字段名。找不到就标[待验证]并停止。2）该字段进入查询前被收成字符串，或查询键有白名单，记通过并停止。3）没有收窄时只做一次对照：错误口令保持字符串必须失败；同一字段换成查询操作符后，认证结果或条数与这次失败不同，才记成立并停止。两次相同，或只出现 MongoError、CastError 而结果集没变，标[待验证]并停止。不要遍历用户名，不要按字符猜口令',
+    mode: 'block',
+    vars: [],
+    tags: ['NoSQL', '认证', '查询对象'],
+    builtin: true,
+  },
+  {
+    id: 'builtin:sec-audit-42',
+    category: 'sec-audit',
+    title: 'JSON 接口的 XML 解析',
+    text: 'JSON 接口的 XML 解析。做法锁死，不得加试法。1）选一个文档写明只收 JSON 的接口，用合法 JSON 打一次作基线，记下状态码和业务字段。2）只把 Content-Type 改成 application/xml，正文改成同结构的 XML 元素，不写文档类型声明，重放一次。进入 XML 解析（出现解析错误，或按 XML 读到字段）记为 XXE 候选并停止；仍按 JSON 拒绝、解析器没启动，记通过并停止。3）候选确认时沿用文件解析卡：外部实体读到内容，或带外回连，才算成立。这一步没有读取也没有回连，保持[待验证]并停止。不要改试 SOAP、办公文档或编码',
+    mode: 'block',
+    vars: [],
+    tags: ['XXE', 'Content-Type', 'XML'],
     builtin: true,
   },
 ]
