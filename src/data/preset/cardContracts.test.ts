@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { PRESET_CARDS } from '../data/presetCards'
-import { EN_CARDS } from '../data/preset/en'
+import { PRESET_CARDS } from '.'
+import { EN_CARDS } from './en'
 
 /**
  * 判据契约测试（regression lock）

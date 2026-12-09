@@ -1,0 +1,15 @@
+/* toast */
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1f2329;
+  color: #fff;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  /* 高于弹窗遮罩（.modal-mask 为 100）：弹窗内触发的提示（如导出成功）不能被遮住 */
+  z-index: 200;
+}

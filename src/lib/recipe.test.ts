@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { composeToRecipe, recipeToCompose } from '../lib/recipe'
-import { defaultCompose } from '../lib/storage'
+import { composeToRecipe, recipeToCompose } from './recipe'
+import { defaultCompose } from './storage'
 import type { Card, ComposeState, Recipe } from '../types'
 
 function card(id: string, mode: Card['mode']): Card {

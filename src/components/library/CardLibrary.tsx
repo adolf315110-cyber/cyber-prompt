@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
-import type { UiStrings } from '../lib/i18n'
-import { CATEGORIES, type Card } from '../types'
+import type { UiStrings } from '../../lib/i18n'
+import { CATEGORIES, type Card } from '../../types'
 import { CardItem } from './CardItem'
 import { MyCardsList } from './MyCardsList'
 

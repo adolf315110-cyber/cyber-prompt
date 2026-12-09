@@ -1,7 +1,7 @@
 import type { Card } from '../../types'
 
 /**
- * 安全审计 · 40 张（唯一性由 src/__tests__/presetCards.test.ts 校验）
+ * 安全审计 · 40 张（唯一性由 src/data/preset/presetCards.test.ts 校验）
  *
  * 新增卡片规范（v2 · 手法卡标准，2026-10-19 研究落地）：
  * - 一卡一手法：动作 + 对象 + 判定标准，缺一不可；禁止只有方向没有动作的卡

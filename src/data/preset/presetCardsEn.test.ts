@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { EN_CARDS } from '../data/preset/en'
-import { PRESET_CARDS } from '../data/presetCards'
-import { defaultVarsFor, extractVarNames, validateCard } from '../lib/cardUtils'
-import { composePrompt, renderCardText } from '../lib/compose'
-import { localizeCard } from '../lib/localize'
-import type { SlotItem } from '../types'
+import { EN_CARDS } from './en'
+import { PRESET_CARDS } from '.'
+import { defaultVarsFor, extractVarNames, validateCard } from '../../lib/cardUtils'
+import { composePrompt, renderCardText } from '../../lib/compose'
+import { localizeCard } from '../../lib/localize'
+import type { SlotItem } from '../../types'
 
 describe('内置英译层（src/data/preset/en）', () => {
   it('覆盖全部预置卡且无多余条目', () => {

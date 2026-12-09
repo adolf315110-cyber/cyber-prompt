@@ -1,7 +1,7 @@
 import type { Dispatch } from 'react'
-import type { UiStrings } from '../lib/i18n'
-import type { AppAction } from '../lib/reducer'
-import type { Card, Mode, SlotItem } from '../types'
+import type { UiStrings } from '../../lib/i18n'
+import type { AppAction } from '../../lib/reducer'
+import type { Card, Mode, SlotItem } from '../../types'
 import { SlotItemRow } from './SlotItemRow'
 
 interface Props {

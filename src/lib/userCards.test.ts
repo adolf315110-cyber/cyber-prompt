@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { defaultVarsFor, normalizeTags, readVar, toSingleLine, USER_CARD_LIMITS, validateCard, varsFromText, withVarDefault } from '../lib/cardUtils'
-import { renderCardText } from '../lib/compose'
-import { localizeCard } from '../lib/localize'
+import { defaultVarsFor, normalizeTags, readVar, toSingleLine, USER_CARD_LIMITS, validateCard, varsFromText, withVarDefault } from './cardUtils'
+import { renderCardText } from './compose'
+import { localizeCard } from './localize'
 import type { Card } from '../types'
 
 function card(over: Partial<Card> = {}): Card {

@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import type { UiStrings } from '../lib/i18n'
-import type { Recipe } from '../types'
+import type { UiStrings } from '../../lib/i18n'
+import type { Recipe } from '../../types'
 
 interface Props {
   recipes: Recipe[]

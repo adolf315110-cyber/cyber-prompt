@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import {
   CORRUPT_BACKUP_KEY,
   SCHEMA_VERSION,
@@ -6,6 +6,7 @@ import {
   buildExportFile,
   defaultCompose,
   defaultData,
+  downloadJson,
   isCard,
   isRecipe,
   lastLoadCorrupted,
@@ -14,8 +15,8 @@ import {
   parseImportFile,
   saveData,
   type StorageLike,
-} from '../lib/storage'
-import { USER_CARD_LIMITS } from '../lib/cardUtils'
+} from './storage'
+import { USER_CARD_LIMITS } from './cardUtils'
 
 function fakeStorage(initial: Record<string, string> = {}) {
   const map = new Map(Object.entries(initial))
@@ -478,5 +479,104 @@ describe('isCard / isRecipe 结构守卫', () => {
       isCard({ id: 'u', category: 'general', title: 't', text: 'x', mode: 'suffix', vars: [], tags: [], builtin: false }),
     ).toBe(true)
     expect(isRecipe({ id: 'r', name: 'n', baseSentence: 'b', items: [{ cardId: 'c', vars: {}, enabled: true }] })).toBe(true)
+  })
+})
+
+interface FakeAnchor {
+  href: string
+  download: string
+  clicked: number
+}
+
+describe('downloadJson（导出下载）', () => {
+  function installFakeDom() {
+    const g = globalThis as unknown as Record<string, unknown>
+    const saved = {
+      document: g.document,
+      createObjectURL: (URL as unknown as Record<string, unknown>).createObjectURL,
+      revokeObjectURL: (URL as unknown as Record<string, unknown>).revokeObjectURL,
+      Blob: g.Blob,
+    }
+    const anchors: FakeAnchor[] = []
+    const blobs: Blob[] = []
+    const revoked: string[] = []
+
+    class RecordingBlob extends (saved.Blob as typeof Blob) {
+      constructor(parts: BlobPart[], options?: BlobPropertyBag) {
+        super(parts, options)
+        blobs.push(this)
+      }
+    }
+
+    g.Blob = RecordingBlob
+    g.document = {
+      createElement: () => {
+        const anchor: FakeAnchor = { href: '', download: '', clicked: 0 }
+        anchors.push(anchor)
+        return {
+          set href(v: string) {
+            anchor.href = v
+          },
+          get href() {
+            return anchor.href
+          },
+          set download(v: string) {
+            anchor.download = v
+          },
+          get download() {
+            return anchor.download
+          },
+          click: () => {
+            anchor.clicked++
+          },
+        }
+      },
+      body: { appendChild: () => {}, removeChild: () => {} },
+    }
+    const urlStub = {
+      createObjectURL: (blob: Blob) => {
+        void blob
+        return 'blob:fake'
+      },
+      revokeObjectURL: (url: string) => {
+        revoked.push(url)
+      },
+    }
+    g.URL = urlStub
+
+    return {
+      anchors,
+      blobs,
+      revoked,
+      restore: () => {
+        g.document = saved.document
+        g.Blob = saved.Blob
+        g.URL = { createObjectURL: saved.createObjectURL, revokeObjectURL: saved.revokeObjectURL }
+      },
+    }
+  }
+
+  it('创建带 download 文件名的 <a> 并触发点击，URL 在延时后被回收', async () => {
+    vi.useFakeTimers()
+    const dom = installFakeDom()
+    try {
+      downloadJson('prompt-blocks-2026-10-28.json', { app: 'prompt-blocks', cards: [] })
+
+      expect(dom.anchors).toHaveLength(1)
+      expect(dom.anchors[0].download).toBe('prompt-blocks-2026-10-28.json')
+      expect(dom.anchors[0].href).toBe('blob:fake')
+      expect(dom.anchors[0].clicked).toBe(1)
+
+      // 落盘内容是格式化后的 JSON
+      expect(await dom.blobs[0].text()).toBe(JSON.stringify({ app: 'prompt-blocks', cards: [] }, null, 2))
+
+      // URL 延迟回收：立刻还没回收，1 秒后回收
+      expect(dom.revoked).toEqual([])
+      vi.advanceTimersByTime(1000)
+      expect(dom.revoked).toEqual(['blob:fake'])
+    } finally {
+      dom.restore()
+      vi.useRealTimers()
+    }
   })
 })

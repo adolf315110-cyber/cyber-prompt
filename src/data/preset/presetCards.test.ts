@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { PRESET_CARDS } from '../data/presetCards'
-import { extractVarNames } from '../lib/cardUtils'
-import { CATEGORIES, type Category } from '../types'
+import { PRESET_CARDS } from '.'
+import { extractVarNames } from '../../lib/cardUtils'
+import { CATEGORIES, type Category } from '../../types'
 
 const EXPECTED_COUNTS: Record<Category, number> = {
   'sec-audit': 40,

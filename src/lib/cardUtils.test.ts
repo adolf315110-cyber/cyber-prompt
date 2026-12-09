@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { defaultVarsFor, extractVarNames, hasUnresolvedVars } from '../lib/cardUtils'
+import { defaultVarsFor, extractVarNames, hasUnresolvedVars } from './cardUtils'
 import type { Card } from '../types'
 
 const sample: Card = {

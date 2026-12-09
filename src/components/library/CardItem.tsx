@@ -1,5 +1,5 @@
-import type { UiStrings } from '../lib/i18n'
-import type { Card } from '../types'
+import type { UiStrings } from '../../lib/i18n'
+import type { Card } from '../../types'
 
 interface Props {
   card: Card

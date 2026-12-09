@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import type { UiStrings } from '../lib/i18n'
+import type { UiStrings } from '../../lib/i18n'
 import { Modal } from './Modal'
 
 interface Props {

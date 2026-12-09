@@ -1,9 +1,9 @@
 import type { Dispatch } from 'react'
-import { hasUnresolvedVars, readVar } from '../lib/cardUtils'
-import { renderCardText } from '../lib/compose'
-import type { UiStrings } from '../lib/i18n'
-import type { AppAction } from '../lib/reducer'
-import type { Card, Mode, SlotItem } from '../types'
+import { hasUnresolvedVars, readVar } from '../../lib/cardUtils'
+import { renderCardText } from '../../lib/compose'
+import type { UiStrings } from '../../lib/i18n'
+import type { AppAction } from '../../lib/reducer'
+import type { Card, Mode, SlotItem } from '../../types'
 
 interface Props {
   item: SlotItem

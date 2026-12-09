@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { composePrompt, renderCardText } from '../lib/compose'
-import { defaultCompose } from '../lib/storage'
+import { composePrompt, renderCardText } from './compose'
+import { defaultCompose } from './storage'
 import type { Card, ComposeState, Mode, SlotItem } from '../types'
 
 let seq = 0

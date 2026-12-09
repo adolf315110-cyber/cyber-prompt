@@ -1,7 +1,7 @@
 import type { Card } from '../../types'
 
 /**
- * 编程 · 25 张（唯一性由 src/__tests__/presetCards.test.ts 校验）
+ * 编程 · 25 张（唯一性由 src/data/preset/presetCards.test.ts 校验）
  * 新增卡片规范见 secAudit.ts 文件头（同构）。
  */
 export const CODING_CARDS: Card[] = [

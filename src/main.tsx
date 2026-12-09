@@ -4,7 +4,7 @@ import App from './App'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { UI, loadLang } from './lib/i18n'
 import { STORAGE_KEY } from './lib/storage'
-import './styles.css'
+import './styles/index.css'
 
 const rootEl = document.getElementById('root')
 if (!rootEl) throw new Error('缺少 #root 挂载点')

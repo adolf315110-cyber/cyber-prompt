@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { appReducer } from '../lib/reducer'
-import { defaultCompose, defaultData } from '../lib/storage'
+import { appReducer } from './reducer'
+import { defaultCompose, defaultData } from './storage'
 import type { Card, PersistedData, Recipe } from '../types'
 
 function withData(): PersistedData {

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
-import { VAR_EXACT_PATTERN, VAR_SPLIT_PATTERN } from '../lib/cardUtils'
-import type { UiStrings } from '../lib/i18n'
+import { VAR_EXACT_PATTERN, VAR_SPLIT_PATTERN } from '../../lib/cardUtils'
+import type { UiStrings } from '../../lib/i18n'
 
 interface Props {
   text: string

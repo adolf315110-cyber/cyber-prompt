@@ -7,9 +7,9 @@ import {
   USER_CARD_LIMITS,
   validateCard,
   withVarDefault,
-} from '../lib/cardUtils'
-import type { UiStrings } from '../lib/i18n'
-import { CATEGORIES, type Card, type Mode } from '../types'
+} from '../../lib/cardUtils'
+import type { UiStrings } from '../../lib/i18n'
+import { CATEGORIES, type Card, type Mode } from '../../types'
 import { Modal } from './Modal'
 
 interface Props {

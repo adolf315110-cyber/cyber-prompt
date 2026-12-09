@@ -1,0 +1,103 @@
+
+/* ---------------- Step 2：工具条 / 配方 / 自定义卡 / 弹窗 ---------------- */
+
+/* 顶部工具条 */
+.app-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--pane);
+}
+
+.recipe-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.recipe-label {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.recipe-chip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.recipe-chip button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 3px 7px;
+  color: var(--muted);
+}
+
+.recipe-chip button:hover {
+  background: var(--primary-weak);
+  color: var(--primary);
+}
+
+.recipe-chip .recipe-name {
+  color: var(--text);
+  padding: 3px 10px;
+}
+
+.recipe-chip .recipe-name:hover {
+  color: var(--primary);
+}
+
+.recipe-chip input {
+  border: none;
+  outline: none;
+  padding: 3px 10px;
+  font: inherit;
+  font-size: 12px;
+  width: 150px;
+}
+
+.recipe-add {
+  border: 1px dashed var(--border);
+  background: none;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.recipe-add:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.recipe-add:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.toolbar-btn {
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 4px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.toolbar-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}

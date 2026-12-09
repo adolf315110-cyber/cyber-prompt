@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { LANG_STORAGE_KEY, UI, detectLang, loadLang, saveLang, type Lang } from '../lib/i18n'
+import { LANG_STORAGE_KEY, UI, detectLang, loadLang, saveLang, type Lang } from './i18n'
 import { CATEGORIES } from '../types'
 
 function flattenKeys(value: unknown, prefix = ''): string[] {
