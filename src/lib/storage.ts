@@ -10,7 +10,7 @@ import {
   type RecipeItem,
   type SlotItem,
 } from '../types'
-import { PRESET_CARDS } from '../data/presetCards'
+import { PRESET_CARDS } from '../data/preset'
 import { EN_CARDS } from '../data/preset/en'
 import { toSingleLine, validateCard, varsFromText } from './cardUtils'
 

@@ -62,7 +62,7 @@ export type CardIssue = 'titleRequired' | 'titleTooLong' | 'textRequired' | 'tex
 /**
  * 自定义卡的写作约束：标题 ≤64 字符、正文 ≤480 字符单行、标签 0-4 个。
  *
- * 限值取英译层的上限（src/__tests__/presetCardsEn.test.ts 强制英文标题 ≤64、正文 ≤480），
+ * 限值取英译层的上限（src/data/preset/presetCardsEn.test.ts 强制英文标题 ≤64、正文 ≤480），
  * 而不是中文口径：预置卡的中文层普遍短于英文层，而「复制为自定义」复制的是**界面所见**，
  * 英文界面下复制出来的就是英文内容——限值若按中文口径（24/160），
  * 英文界面下 150 张预置卡里有 97 张会当场报错且 Save 置灰。

@@ -3,7 +3,7 @@ import type { CardI18n } from '../../../types'
 /**
  * 输出格式 · 英文英译层（25 张）
  * - 键 = 原卡片 id；vars 的键 = 原(中)文变量名，值为英文变量名与默认值
- * - 约束（由 src/__tests__/presetCardsEn.test.ts 校验）：title ≤ 64 字符、text ≤ 480 字符、tags 2-4、标题与文本唯一
+ * - 约束（由 src/data/preset/presetCardsEn.test.ts 校验）：title ≤ 64 字符、text ≤ 480 字符、tags 2-4、标题与文本唯一
  */
 export const OUTPUT_EN: Record<string, CardI18n> = {
   'builtin:output-01': {

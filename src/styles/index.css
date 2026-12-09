@@ -1,0 +1,9 @@
+/* 按界面区域拆开。导入顺序与原先 styles.css 一致，层叠不变。 */
+@import './base.css';
+@import './library.css';
+@import './composer.css';
+@import './preview.css';
+@import './toast.css';
+@import './toolbar.css';
+@import './library-manage.css';
+@import './dialogs.css';

@@ -69,10 +69,11 @@
 
 ## 目录结构
 
-- `src/lib/`：纯函数核心（`compose` 拼装规则、`reducer` 状态、`storage` 存储与导入导出、`recipe` 配方互转、`cardUtils` 工具），全部有单测
-- `src/data/preset/`：预置卡库（150 张，5 类：安全审计 / 渗透测试 / 编程 / 输出格式 / 通用）
+- `src/lib/`：纯函数核心（`compose` 拼装规则、`reducer` 状态、`storage` 存储与导入导出、`recipe` 配方互转、`cardUtils` 工具）。界面文案在 `src/lib/i18n/`（`zh.ts` / `en.ts`，对外仍从 `i18n` 引入）。单测与对应模块放在一起
+- `src/data/preset/`：预置卡库（150 张，5 类：安全审计 / 渗透测试 / 编程 / 输出格式 / 通用），由 `index.ts` 汇总导出 `PRESET_CARDS`
 - `src/data/preset/en/`：内置英译层（键为卡片 id；`localizeCard` 在 en 界面合并，变量用 `key` 指回原名保证已填值不丢）
-- `src/components/`：三栏 UI（卡库 / 拼装区 / 预览）+ 弹窗、卡片编辑器、配方条、我的卡片列表、顶层错误边界
+- `src/components/`：按界面区域分目录。`library/` 卡库，`composer/` 拼装区与配方条，`preview/` 预览，`dialogs/` 弹窗与卡片编辑器；`Toast` 与 `ErrorBoundary` 在组件根目录
+- `src/styles/`：按区域拆开的样式，`index.css` 按原顺序引入，层叠与拆分前一致
 - `docs/superpowers/`：设计文档与实现计划
 - `docs/research/`：卡片写法标准与专业术语调研笔记。术语按轮次从公开标准与类目索引中收集，按域汇总成总表（见 `2026-11-04-terminology-glossary.md`）；仓库内只收录自己写的术语整理，不收录第三方提示词原文
 
